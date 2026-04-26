@@ -19,7 +19,7 @@ Three steps to a running 24/7 hermit:
 
 ```
 # Boot claude code and install
-/plugin marketplace add gtapps/claude-code-hermit
+/plugin marketplace add oraldo666/claude-code-hermit
 /plugin install claude-code-hermit@claude-code-hermit --scope project
 
 # Setup Wizard
@@ -55,7 +55,7 @@ Hermit is the glue between Claude Code's native capabilities and a 24/7 agent th
 
 ```bash
 cd /path/to/your/project   # or any folder — even an empty one
-claude plugin marketplace add gtapps/claude-code-hermit
+claude plugin marketplace add oraldo666/claude-code-hermit
 claude plugin install claude-code-hermit@claude-code-hermit --scope project
 ```
 
@@ -118,7 +118,7 @@ Hermits ride on Claude Code's native intelligence and add a `raw/` → `compiled
 For ready-made specialists, install a hermit plugin like the dev hermit:
 
 ```bash
-/plugin marketplace add gtapps/claude-code-dev-hermit
+/plugin marketplace add oraldo666/claude-code-dev-hermit
 /plugin install claude-code-dev-hermit@claude-code-dev-hermit --scope project
 ```
 

@@ -181,7 +181,7 @@ MARKETPLACE_DIR="${CLAUDE_CONFIG_DIR}/plugins/marketplaces"
 # Hermit marketplace + plugin
 if [ ! -d "${MARKETPLACE_DIR}/claude-code-hermit" ]; then
   echo "[docker-entrypoint] Adding hermit marketplace..."
-  claude plugin marketplace add gtapps/claude-code-hermit || true
+  claude plugin marketplace add oraldo666/claude-code-hermit || true
   echo "[docker-entrypoint] Installing hermit plugin..."
   claude plugin install claude-code-hermit@claude-code-hermit --scope project || \
     echo "[docker-entrypoint] Warning: failed to install hermit plugin — install manually"

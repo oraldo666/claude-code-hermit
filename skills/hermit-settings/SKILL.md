@@ -302,7 +302,7 @@ Update `permission_mode` in config.json.
   Recommended Plugins (config.json docker.recommended_plugins)
 
     [enabled]  claude-code-setup (claude-plugins-official) — auto-installed on boot
-    [enabled]  claude-code-homeassistant-hermit (gtapps/claude-code-homeassistant-hermit) — auto-installed on boot
+    [enabled]  claude-code-homeassistant-hermit (oraldo666/claude-code-homeassistant-hermit) — auto-installed on boot
 
   (or "No recommended plugins configured" if empty)
   ```

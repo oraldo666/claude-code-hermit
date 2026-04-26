@@ -9,7 +9,7 @@ Hermit is backwards compatible — nothing breaks if you don't upgrade. But upgr
 ### 1. Update the plugin
 
 ```bash
-claude plugin marketplace add gtapps/claude-code-hermit
+claude plugin marketplace add oraldo666/claude-code-hermit
 ```
 
 ### 2. Run the upgrade skill

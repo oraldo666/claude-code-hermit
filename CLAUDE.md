@@ -7,7 +7,7 @@ A personal assistant that lives in your project — memory-driven learning, dail
 This repo is structured as a Claude Code plugin. It is NOT a standalone project — it gets installed into other projects via:
 
 ```
-claude plugin marketplace add gtapps/claude-code-hermit
+claude plugin marketplace add oraldo666/claude-code-hermit
 claude plugin install claude-code-hermit@claude-code-hermit --scope project
 ```
 

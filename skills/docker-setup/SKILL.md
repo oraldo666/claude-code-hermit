@@ -183,15 +183,15 @@ Mirror host-installed plugins into the container so the container starts with th
    def is_safelisted(marketplace):
        return (
            marketplace == "claude-plugins-official"
-           or marketplace.startswith("gtapps/")
+           or marketplace.startswith("oraldo666/")
        )
    ```
 
    The `marketplace` value passed to `is_safelisted` is the resolved `org/repo` from step 3 (or the literal string `claude-plugins-official` for official plugins) — **never** the slug from the `plugin@slug` id. If you're about to pass `claude-code-homeassistant-hermit` to `is_safelisted`, you skipped the lookup — go back to step 3.
 
    Split into two groups:
-   - **SAFE** — `is_safelisted(marketplace)` is `True`. Examples: marketplace `claude-plugins-official`, marketplace `gtapps/claude-code-homeassistant-hermit`.
-   - **THIRD-PARTY** — everything else. Examples: `obra/superpowers-marketplace`, any non-`gtapps` `org/repo`, any locally-added marketplace without a GitHub source.
+   - **SAFE** — `is_safelisted(marketplace)` is `True`. Examples: marketplace `claude-plugins-official`, marketplace `oraldo666/claude-code-homeassistant-hermit`.
+   - **THIRD-PARTY** — everything else. Examples: `obra/superpowers-marketplace`, any non-`oraldo666` `org/repo`, any locally-added marketplace without a GitHub source.
 
    The SAFE group can be accepted as a batch. The THIRD-PARTY group **must be confirmed one-by-one**. Do not bulk-accept third-party plugins for the operator's convenience — the host list is the **candidate** set, not the trusted set.
 
@@ -202,7 +202,7 @@ Mirror host-installed plugins into the container so the container starts with th
 
    Safelisted (trusted sources):
      - claude-code-setup @ claude-plugins-official (project)
-     - claude-code-homeassistant-hermit @ gtapps/claude-code-homeassistant-hermit (project)
+     - claude-code-homeassistant-hermit @ oraldo666/claude-code-homeassistant-hermit (project)
 
    Third-party (require individual opt-in):
      - superpowers @ obra/superpowers-marketplace (local)
@@ -228,7 +228,7 @@ Mirror host-installed plugins into the container so the container starts with th
     - If `marketplace == "claude-plugins-official"` → accept.
     - Else assert `marketplace` matches `^[A-Za-z0-9][\w.-]*/[A-Za-z0-9][\w.-]*$` (has a slash; is `org/repo`).
     - If any entry fails: **stop, do not write config.** Re-derive the failed entry's marketplace from the `claude plugin marketplace list --json` output (look up the slug → `repo`). If the lookup cannot produce a valid `org/repo`, prompt the operator for it (same prompt as step 3). Re-run the assertion. Only proceed to step 7c once every entry passes.
-    - This catches the common failure mode where the slug from `plugin@slug` in `claude plugin list` gets written as the marketplace field verbatim (e.g. `claude-code-homeassistant-hermit` instead of `gtapps/claude-code-homeassistant-hermit`). For `claude-plugins-official` entries both forms are identical, so the bug only surfaces on non-official plugins — don't let the official entries trick you into thinking the set is valid.
+    - This catches the common failure mode where the slug from `plugin@slug` in `claude plugin list` gets written as the marketplace field verbatim (e.g. `claude-code-homeassistant-hermit` instead of `oraldo666/claude-code-homeassistant-hermit`). For `claude-plugins-official` entries both forms are identical, so the bug only surfaces on non-official plugins — don't let the official entries trick you into thinking the set is valid.
 
 11. If the filtered list is **empty** (no extras installed on the host), skip silently — no prompt, no entries written.
 
